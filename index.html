@@ -2,35 +2,80 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Covid-19 Cases From 2020-2023 </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive map of COVID-19 deaths and cases by U.S. state, 2020–2022.">
+    <title>COVID-19 Death Rate by U.S. State, 2020–2022</title>
+    <script>
+        // Set the theme before anything is drawn, so the page never flashes the wrong one
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        })();
+    </script>
     <link rel="stylesheet" href="css/leaflet.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    
 </head>
+<body>
 
-<body style="margin-top: 40px; margin-bottom: 20px;">
-
-<div class="container">
-  <div class="row">
-    <div class="col-lg-12">
-        <h1 class="header">Covid-19 Deaths Rate Per 100,000 People From 2020 - 2022</h1>
+<header class="top">
+    <div class="title">
+        <div>
+            <h1 id="heading"></h1>
+            <p id="subheading"></p>
+        </div>
+        <button type="button" id="theme"></button>
     </div>
-  </div>
-  <div class="row">
-    <div class="col-lg-12">
-        <div id="map"> </div>
+    <dl class="stats" id="stats"></dl>
+</header>
+
+<main class="layout">
+    <section class="card map-card" aria-label="Map">
+        <div class="toolbar">
+            <div class="group" id="metrics" role="group" aria-label="Choose what the map shows"></div>
+            <div class="group" id="views" role="group" aria-label="Jump to an area"></div>
+        </div>
+        <div id="map"></div>
+        <div class="legend">
+            <h2 id="legend-title"></h2>
+            <div class="legend-row" id="legend"></div>
+        </div>
+    </section>
+
+    <section class="card list-card" aria-label="Ranking">
+        <div class="list-head">
+            <button type="button" id="back" class="link" hidden>Back to all states</button>
+            <h2 id="list-title"></h2>
+            <p id="list-note"></p>
+            <div class="list-tools">
+                <input type="search" id="search" >
+                <button type="button" id="order"></button>
+            </div>
+        </div>
+        <ol id="list"></ol>
+        <p id="empty" hidden>No match for that name.</p>
+    </section>
+</main>
+
+<dialog id="compare" aria-labelledby="compare-title">
+    <div class="compare-head">
+        <h2 id="compare-title"></h2>
+        <button type="button" id="compare-close">Close</button>
     </div>
-  </div>
-</div>
+    <div class="compare-pick">
+        <label><i class="a"></i><select id="pick-a" aria-label="First place"></select></label>
+        <label><i class="b"></i><select id="pick-b" aria-label="Second place"></select></label>
+    </div>
+    <p id="compare-note"></p>
+    <table id="compare-table"></table>
+</dialog>
 
-    
-<script type="text/javascript" src="js/leaflet.js"></script>
-<script type="text/javascript" src="js/statepopulation1.js"></script>
-<script type="text/javascript" src="js/main.js"></script>
-<script type="text/javascript" src="js/zoom.js"></script>
+<footer id="footer"></footer>
 
+<script src="js/leaflet.js"></script>
+<script src="js/zoom.js"></script>
+<script src="js/statepopulation1.js"></script>
+<script src="js/wisconsin.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
